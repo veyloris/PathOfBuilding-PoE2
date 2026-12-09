@@ -971,7 +971,7 @@ for _, type in pairs(skillTypes) do
 end
 -- LOCAL ESTIMATE of the 1.0.0 patch notes (not game data); set POB_ESTIMATE=0 to turn it off
 if os.getenv("POB_ESTIMATE") ~= "0" then
-	LoadModule("Data/Estimate1_0")(data)
+	LoadModule("Data/Estimate1_0")(data, makeSkillMod, makeFlagMod, makeSkillDataMod)
 end
 for skillId, grantedEffect in pairs(data.skills) do
 	grantedEffect.name = sanitiseText(grantedEffect.name)
