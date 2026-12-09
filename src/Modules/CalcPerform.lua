@@ -714,7 +714,8 @@ local function doActorMisc(env, actor)
 		if modDB:Max(nil, "WitherEffectStack") then
 			modDB:NewMod("Condition:CanWither", "FLAG", true, "Config")
 			local effect = modDB:Max(nil, "WitherEffectStack")
-			enemyDB:NewMod("ChaosDamageTaken", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
+			-- LOCAL ESTIMATE (notes 551, same change as upstream PR #2658): Withered is 5% increased Damage over Time taken per stack
+			enemyDB:NewMod(os.getenv("POB_ESTIMATE") ~= "0" and "DamageTakenOverTime" or "ChaosDamageTaken", "INC", effect, "Withered", { type = "Multiplier", var = "WitheredStack", limit = 10 } )
 		end
 		if modDB:Flag(nil, "Condition:CanInflictIncision") then
 			local effect = 10 * (1 + modDB:Sum("INC", nil, "IncisionEffect") / 100)

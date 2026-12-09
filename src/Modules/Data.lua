@@ -960,6 +960,10 @@ data.skillStatMapMeta = {
 for _, type in pairs(skillTypes) do
 	LoadModule("Data/Skills/" .. type)(data.skills, makeSkillMod, makeFlagMod, makeSkillDataMod)
 end
+-- LOCAL ESTIMATE of the 1.0.0 patch notes (not game data); set POB_ESTIMATE=0 to turn it off
+if os.getenv("POB_ESTIMATE") ~= "0" then
+	LoadModule("Data/Estimate1_0")(data)
+end
 for skillId, grantedEffect in pairs(data.skills) do
 	grantedEffect.name = sanitiseText(grantedEffect.name)
 	grantedEffect.id = skillId
